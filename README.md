@@ -1,2 +1,17 @@
-В блоке ниже содержится готовый текст документации AI_CEO_Brain V4 (архитектура многоагентного управления, слепые критики, пре-мортем симуляция, жесткие ветто, лимиты токенов и инструкция по быстрому запуску), который нужно скопировать и сохранить в файл:
-Текст документации и исходный код для AI_CEO_Brain V4 (включающий архитектуру многоагентного управления, слепых критиков, пре-мортем симуляцию, жесткие вето, лимиты токенов и инструкцию по быстрому запуску) доступен в репозитории GitHub.
+﻿# AI_CEO_Brain V4 - Adversarial Multi-Agent Governance
+
+Deterministic Hard Veto, Blind Critics, Pre-Mortem Simulation & Hard Token Circuit Breakers for Production AI Agents.
+
+## Core Architecture
+- Blind Isolated Critics (Risk, FinOps, SRE)
+- Mandatory Pre-Mortem Simulation
+- Deterministic Hard Veto (sanity_guard.py)
+- Hard Token Quota (.22/day)
+- Tech Pain Radar (talent_pain_radar.py)
+
+## Quick Start
+```bash
+git clone https://github.com
+cd AI_CEO_Brain
+python demo_cto.py
+```
