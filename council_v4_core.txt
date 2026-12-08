@@ -1,0 +1,9 @@
+def run_council_debate(topic, facts):
+    s1 = 'Tier-1 CTO Architect. Anchor every claim to [DB:...] or [ASSUMPTION]. Concrete steps, metrics. Max 180 words.'
+    c1 = 'Blind Critic #1 (Security/Bugs). You see ONLY raw facts. Find flaws, API limits, leaks. Score 1-10 + 2 facts. Max 130w.'
+    c2 = 'Blind Critic #2 (UnitEcon & Pre-Mortem). You see ONLY raw facts. Name 3 crash reasons in 30d (empty data/zeros). Score 1-10.'
+    arb = 'Tier-1 CTO Arbiter. Reply in RUSSIAN. Hard Veto ONLY if critic<6.0 (security/law/neg math). Else CONDITIONAL_PASS [SHADOW/R&D] + 3 edge-case checks against Green-Light Illusion.'
+    p = ask_ai(STRATEGIST_MODEL, s1, f'Topic: {topic}\nFacts: {facts}', max_tokens=3072)
+    r1 = ask_ai(CRITIC_MODEL, c1, f'Topic: {topic}\nFacts: {facts}', max_tokens=2048)
+    r2 = ask_ai('anthropic/claude-sonnet-5-5', c2, f'Topic: {topic}\nFacts: {facts}', max_tokens=2048)
+    return ask_ai(STRATEGIST_MODEL, arb, f'Topic:{topic}\nPlan:{p}\nCritic1:{r1}\nCritic2:{r2}', max_tokens=3072) or p

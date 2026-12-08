@@ -1,0 +1,12 @@
+    if not parsed or not parsed.get('is_valid'): return None
+    base_sc = float(parsed.get('final_score') or 0.0)
+    skep_raw = sg.ask_ai(sg.CRITIC_MODEL, 'Skeptic Auditor. Score 1-10. <6.0 ONLY if paid L3 data, martingale, or security leak. Reply JSON with key s and why.', str(parsed), max_tokens=512)
+    skep_obj = extract_json_block(skep_raw) or {'s': base_sc}
+    skep_sc = float(skep_obj.get('s') or base_sc)
+    if skep_sc < 6.0:
+        parsed['final_score'] = round(min(base_sc, 5.5), 2)
+        parsed['product_name'] = '[VETO] ' + str(parsed.get('product_name',''))
+    else:
+        parsed['final_score'] = round(0.65 * base_sc + 0.35 * skep_sc, 2)
+        parsed['product_name'] = '[SHADOW/R&D] ' + str(parsed.get('product_name',''))
+    return parsed
