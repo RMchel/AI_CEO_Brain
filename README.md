@@ -49,4 +49,6 @@ python demo_cto.py
 
 ## Security & Privacy
 * All API keys and tokens are loaded strictly via environment variables (`.env` excluded from VCS).
-* Local runtime state and audit logs (`*.db`, `*.log`) are isolated from version control.
+* Local runtime state and audit logs (`*.db`, `*.log`) are isolated 
+- All API keys via env vars (.env excluded).
+- Local DBs and logs excluded from VCS.
